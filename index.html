@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#0D9488">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <title>Dev English Pro - 101 Mots</title>
+    <title>Dev English Pro</title>
     <style>
         :root {
             --primary: #0D9488;
@@ -81,8 +81,8 @@
         .word-card .word { font-weight: 700; font-size: 1.2rem; color: var(--primary-dark); }
         .word-card .phonetic { color: var(--text-muted); font-size: 0.85rem; font-style: italic; margin-left: 0.5rem; }
         .word-card .pronunciation-guide { color: var(--warning); font-size: 0.8rem; font-weight: 600; }
-        .word-card .definition { color: var(--text); font-size: 0.9rem; margin: 0.3rem 0; }
-        .word-card .translation { color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0; font-style: italic; border-left: 2px solid var(--primary); padding-left: 0.8rem; }
+        .word-card .definition-en { color: var(--text); font-size: 0.9rem; margin: 0.3rem 0; }
+        .word-card .definition-fr { color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0; font-style: italic; border-left: 2px solid var(--accent); padding-left: 0.8rem; }
         .word-card .example { background: var(--code-bg); color: var(--code-text); padding: 0.5rem; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.8rem; margin-top: 0.3rem; overflow-x: auto; }
         .word-card .difficulty { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 10px; font-size: 0.6rem; font-weight: 700; }
         .diff-easy { background: #D1FAE5; color: #059669; }
@@ -108,13 +108,18 @@
         .btn:active { transform: scale(0.97); }
         .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
         .btn-success { background: var(--success); }
-        .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.8rem; width: auto; }
+        .btn-accent { background: var(--accent); }
+        .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.7rem; width: auto; }
         .btn-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
         .btn-group .btn { flex: 1; }
 
-        .audio-group { display: flex; gap: 0.5rem; margin: 0.5rem 0; flex-wrap: wrap; }
-        .btn-audio { background: var(--bg); border: 1px solid var(--border); padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer; flex: 1; min-width: 60px; color: var(--text); transition: all 0.2s; }
+        .audio-group { display: flex; gap: 0.4rem; margin: 0.5rem 0; flex-wrap: wrap; }
+        .btn-audio { background: var(--bg); border: 1px solid var(--border); padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.7rem; font-weight: 600; cursor: pointer; flex: 1; min-width: 50px; color: var(--text); transition: all 0.2s; }
         .btn-audio:active { background: var(--primary); color: white; }
+        .btn-audio.def { border-color: var(--accent); color: var(--accent); }
+        .btn-audio.def:active { background: var(--accent); color: white; }
+        .btn-audio.fr { border-color: var(--warning); color: var(--warning); }
+        .btn-audio.fr:active { background: var(--warning); color: white; }
 
         .progress-bar { width: 100%; height: 4px; background: var(--border); border-radius: 2px; margin-bottom: 1rem; overflow: hidden; }
         .progress-bar-fill { height: 100%; background: var(--primary); transition: width 0.5s; width: 0%; }
@@ -135,13 +140,13 @@
         .nav-item.active { color: var(--primary); font-weight: 700; }
         .nav-item div { font-size: 1.2rem; margin-bottom: 2px; }
 
-        .flashcard-container { perspective: 1000px; height: 220px; margin: 1rem 0; }
+        .flashcard-container { perspective: 1000px; height: 240px; margin: 1rem 0; }
         .flashcard { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.6s; cursor: pointer; }
         .flashcard.flipped { transform: rotateY(180deg); }
         .flashcard-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: var(--radius); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; background: var(--card-bg); border: 2px solid var(--primary); box-shadow: var(--shadow); }
         .flashcard-face.back { transform: rotateY(180deg); background: var(--primary); color: white; }
         .flashcard-face .big-word { font-size: 2rem; font-weight: 700; }
-        .flashcard-face .small-hint { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; }
+        .flashcard-face .small-hint { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem; }
         .flashcard-face .phonetic-display { font-size: 1rem; color: var(--warning); margin-top: 0.3rem; }
         .flashcard-face.back .small-hint { color: rgba(255,255,255,0.8); }
         .flashcard-face.back .phonetic-display { color: rgba(255,255,255,0.9); }
@@ -151,19 +156,17 @@
         @keyframes pulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 var(--primary-light); } 50% { transform: scale(1.05); box-shadow: 0 0 20px var(--primary-light); } }
         .status-badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; background: var(--border); color: var(--text-muted); margin-bottom: 0.8rem; }
         .status-badge.active { background: var(--primary-light); color: var(--primary-dark); animation: pulse 1.5s infinite; }
-        .question-box { font-size: 1rem; font-weight: 600; padding: 0.5rem; background: var(--bg); border-radius: 8px; margin-bottom: 0.8rem; min-height: 3em; }
-        .transcript-box { background: var(--bg); padding: 0.8rem; border-radius: 8px; min-height: 70px; font-size: 0.9rem; color: var(--text-muted); border: 1px dashed var(--border); margin-bottom: 0.8rem; }
 
         .filter-buttons { display: flex; gap: 0.3rem; margin-bottom: 1rem; flex-wrap: wrap; }
 
         @media (max-width: 480px) {
             .stats-grid { grid-template-columns: 1fr 1fr 1fr; }
             .audio-group { flex-wrap: wrap; }
-            .btn-audio { flex: 1 1 30%; }
-            .flashcard-container { height: 180px; }
+            .btn-audio { flex: 1 1 30%; font-size: 0.6rem; padding: 0.2rem 0.4rem; }
+            .flashcard-container { height: 200px; }
             .flashcard-face .big-word { font-size: 1.5rem; }
-            .filter-buttons { gap: 0.2rem; }
-            .filter-buttons .btn-sm { font-size: 0.6rem; padding: 0.2rem 0.5rem; }
+            .filter-buttons .btn-sm { font-size: 0.6rem; padding: 0.2rem 0.4rem; }
+            .btn-group .btn-sm { font-size: 0.6rem; padding: 0.2rem 0.4rem; }
         }
     </style>
 </head>
@@ -177,7 +180,7 @@
                 <button class="header-btn" onclick="resetProgress()">🔄</button>
             </div>
         </div>
-        <p>101 mots • Définitions • Traductions • Prononciations • Audio</p>
+        <p>101 mots • Définitions • Traductions • Audio</p>
     </header>
 
     <div class="container">
@@ -227,8 +230,8 @@
                     </div>
                 </div>
                 <div class="btn-group">
-                    <button class="btn btn-outline" onclick="prevCard()">◀ Précédent</button>
-                    <button class="btn btn-success" onclick="nextCard()">Suivant ▶</button>
+                    <button class="btn btn-outline btn-sm" onclick="prevCard()">◀ Précédent</button>
+                    <button class="btn btn-success btn-sm" onclick="nextCard()">Suivant ▶</button>
                 </div>
                 <div style="text-align:center;margin-top:0.5rem;color:var(--text-muted);font-size:0.85rem;">
                     <span id="cardCounter">1 / 101</span>
@@ -249,9 +252,9 @@
                     <button class="btn-audio" onclick="playQuizAudio(0.4)">🐢 Lent</button>
                     <button class="btn-audio" onclick="playQuizSyllables()">🧩 Syllabes</button>
                 </div>
-                <p style="color:var(--text-muted);font-size:0.85rem;" id="quiz-hint">Définition : [...]</p>
-                <p style="color:var(--text-muted);font-size:0.85rem;" id="quiz-translation">Traduction : [...]</p>
-                <p style="color:var(--warning);font-size:0.8rem;" id="quiz-pronunciation">Prononciation : [...]</p>
+                <p style="color:var(--text-muted);font-size:0.85rem;" id="quiz-hint">📖 Définition : [...]</p>
+                <p style="color:var(--text-muted);font-size:0.85rem;" id="quiz-translation">🇫🇷 Traduction : [...]</p>
+                <p style="color:var(--warning);font-size:0.8rem;" id="quiz-pronunciation">🗣️ Prononciation : [...]</p>
                 <input type="text" class="quiz-input" id="quiz-input" placeholder="Tapez le mot en anglais..." autocomplete="off">
                 <button class="btn btn-success" onclick="checkQuizAnswer()">✅ Valider</button>
                 <div class="quiz-feedback" id="quiz-feedback"></div>
@@ -284,7 +287,7 @@
 
     <script>
         // ================================================================
-        // 101 MOTS COMPLETS - DÉFINITIONS, TRADUCTIONS, PRONONCIATIONS
+        // DONNÉES - 101 MOTS COMPLETS
         // ================================================================
         const vocabData = [
             // ========== FACILE (20 mots) ==========
@@ -1406,7 +1409,7 @@
         ];
 
         // ================================================================
-        // QUESTIONS PRATIQUE ORALE
+        // QUESTIONS PRATIQUE
         // ================================================================
         const speakingQuestions = [
             "What is a bug and how do you fix it?",
@@ -1453,13 +1456,13 @@
                     lastPractice: state.lastPractice,
                     theme: state.theme
                 };
-                localStorage.setItem('devEnglishV5', JSON.stringify(data));
+                localStorage.setItem('devEnglishV6', JSON.stringify(data));
             } catch (e) {}
         }
 
         function loadProgress() {
             try {
-                const data = JSON.parse(localStorage.getItem('devEnglishV5'));
+                const data = JSON.parse(localStorage.getItem('devEnglishV6'));
                 if (data) {
                     state.score = data.score || 0;
                     state.learnedWords = data.learnedWords || [];
@@ -1494,7 +1497,7 @@
         }
 
         // ================================================================
-        // THEME
+        // THEME & RESET
         // ================================================================
         function toggleTheme() {
             state.theme = state.theme === 'light' ? 'dark' : 'light';
@@ -1503,12 +1506,9 @@
             showToast(state.theme === 'light' ? '☀️ Mode clair' : '🌙 Mode sombre');
         }
 
-        // ================================================================
-        // RESET
-        // ================================================================
         function resetProgress() {
             if (confirm('Réinitialiser toute la progression ?')) {
-                localStorage.removeItem('devEnglishV5');
+                localStorage.removeItem('devEnglishV6');
                 state.score = 0;
                 state.learnedWords = [];
                 state.streak = 0;
@@ -1519,7 +1519,7 @@
         }
 
         // ================================================================
-        // AUDIO
+        // AUDIO - AVEC DÉFINITIONS
         // ================================================================
         function playAudio(text, speed) {
             try {
@@ -1551,6 +1551,26 @@
                 });
             } catch (e) {
                 showToast('❌ Erreur syllabes');
+            }
+        }
+
+        // Nouvelle fonction : Lire la définition en anglais
+        function playDefinition(word) {
+            const item = vocabData.find(v => v.word === word);
+            if (item) {
+                const text = `${item.word} means ${item.definitionEN}`;
+                playAudio(text, 0.8);
+                showToast(`🔊 Définition : ${item.definitionEN}`);
+            }
+        }
+
+        // Nouvelle fonction : Lire la traduction en français
+        function playTranslation(word) {
+            const item = vocabData.find(v => v.word === word);
+            if (item) {
+                const text = `En français, ${item.word} signifie ${item.definitionFR}`;
+                playAudio(text, 0.7);
+                showToast(`🇫🇷 Traduction : ${item.definitionFR}`);
             }
         }
 
@@ -1589,17 +1609,19 @@
                     </div>
                     <div class="pronunciation-guide">🗣️ ${v.pronunciationGuide}</div>
                     <div style="margin:0.2rem 0;">${tags}</div>
-                    <div class="definition">📖 ${v.definitionEN}</div>
-                    <div class="translation">🇫🇷 ${v.definitionFR}</div>
+                    <div class="definition-en">📖 ${v.definitionEN}</div>
+                    <div class="definition-fr">🇫🇷 ${v.definitionFR}</div>
                     <div class="example">💻 ${v.example}</div>
                     <div style="margin-top:0.5rem;display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
                         <span style="background:#FEF3C7;padding:0.2rem 0.6rem;border-radius:4px;font-size:0.75rem;">🧩 ${v.syllables.join(' - ')}</span>
                         ${isLearned ? '<span style="color:var(--success);font-size:0.8rem;">✅ Appris</span>' : ''}
                     </div>
                     <div class="audio-group" style="margin-top:0.5rem;">
-                        <button class="btn-audio" onclick="playAudio('${v.word}',1.0)">🔊 Normal</button>
+                        <button class="btn-audio" onclick="playAudio('${v.word}',1.0)">🔊 Mot</button>
                         <button class="btn-audio" onclick="playAudio('${v.word}',0.4)">🐢 Lent</button>
                         <button class="btn-audio" onclick='playSyllables(${JSON.stringify(v.syllables)})'>🧩 Syllabes</button>
+                        <button class="btn-audio def" onclick="playDefinition('${v.word}')">📖 Définition</button>
+                        <button class="btn-audio fr" onclick="playTranslation('${v.word}')">🇫🇷 Traduction</button>
                         <button class="btn-audio" onclick="playAudio('${v.example}',0.8)">💻 Exemple</button>
                         <button class="btn-audio" onclick="markLearned('${v.word}')" style="background:${isLearned ? 'var(--success)' : 'var(--bg)'};color:${isLearned ? 'white' : 'var(--text)'}">
                             ${isLearned ? '✅' : '📖'}
@@ -1889,7 +1911,6 @@
             document.getElementById('total-questions').textContent = vocabData.length;
             updateAll();
 
-            // Vérifier le streak
             const today = new Date().toDateString();
             if (state.lastPractice !== today && state.lastPractice !== new Date(Date.now() - 86400000).toDateString()) {
                 state.streak = 0;
