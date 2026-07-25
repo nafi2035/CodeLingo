@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0D9488">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Dev English Pro - 101 Mots</title>
+    <style>
+        :root {
+            --primary: #0D9488;
+            --primary-dark: #0F766E;
+            --primary-light: #99F6E4;
+            --bg: #F0FDFA;
+            --card-bg: #FFFFFF;
+            --text: #0F172A;
+            --text-muted: #475569;
+            --accent: #7C3AED;
+            --success: #059669;
+            --danger: #DC2626;
+            --warning: #D97706;
+            --border: #E2E8F0;
+            --shadow: 0 2px 8px rgba(0,0,0,0.06);
+            --radius: 12px;
+            --transition: 0.3s ease;
+            --code-bg: #1E293B;
+            --code-text: #E2E8F0;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0F172A;
+            --card-bg: #1E293B;
+            --text: #F1F5F9;
+            --text-muted: #94A3B8;
+            --border: #334155;
+            --shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Courier New", monospace; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 75px; transition: background var(--transition), color var(--transition); }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header .top-row { display: flex; justify-content: space-between; align-items: center; }
+        header h1 { font-size: 1.2rem; }
+        header h1 span { font-weight: 300; }
+        .header-actions { display: flex; gap: 0.5rem; }
+        .header-btn { background: rgba(255,255,255,0.2); border: none; color: white; padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+        .header-btn:active { transform: scale(0.95); }
+        header p { font-size: 0.8rem; opacity: 0.9; margin-top: 0.2rem; }
+
+        .container { padding: 1rem; max-width: 700px; margin: 0 auto; }
+        .tab-content { display: none; animation: fadeIn 0.3s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card { background: var(--card-bg); border-radius: var(--radius); padding: 1.2rem; margin-bottom: 1rem; border: 1px solid var(--border); box-shadow: var(--shadow); transition: background var(--transition), border var(--transition); }
+        .card-title { color: var(--primary); font-size: 1rem; font-weight: 700; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem; }
+        .stat-item { text-align: center; padding: 0.5rem; background: var(--bg); border-radius: 8px; }
+        .stat-item .number { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        .stat-item .label { font-size: 0.7rem; color: var(--text-muted); }
+
+        .word-card {
+            padding: 1rem;
+            background: var(--bg);
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s;
+        }
+        .word-card.learned { border-left-color: var(--success); background: rgba(5, 150, 105, 0.05); }
+        .word-card .word { font-weight: 700; font-size: 1.2rem; color: var(--primary-dark); }
+        .word-card .phonetic { color: var(--text-muted); font-size: 0.85rem; font-style: italic; margin-left: 0.5rem; }
+        .word-card .pronunciation-guide { color: var(--warning); font-size: 0.8rem; font-weight: 600; }
+        .word-card .definition { color: var(--text); font-size: 0.9rem; margin: 0.3rem 0; }
+        .word-card .translation { color: var(--text-muted); font-size: 0.85rem; margin: 0.3rem 0; font-style: italic; border-left: 2px solid var(--primary); padding-left: 0.8rem; }
+        .word-card .example { background: var(--code-bg); color: var(--code-text); padding: 0.5rem; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 0.8rem; margin-top: 0.3rem; overflow-x: auto; }
+        .word-card .difficulty { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 10px; font-size: 0.6rem; font-weight: 700; }
+        .diff-easy { background: #D1FAE5; color: #059669; }
+        .diff-medium { background: #FEF3C7; color: #D97706; }
+        .diff-hard { background: #FEE2E2; color: #DC2626; }
+        .tag { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 10px; font-size: 0.6rem; font-weight: 600; margin: 0.1rem; }
+        .tag-js { background: #F7DF1E; color: #000; }
+        .tag-py { background: #3776AB; color: #fff; }
+        .tag-git { background: #F05032; color: #fff; }
+        .tag-sql { background: #4479A1; color: #fff; }
+        .tag-react { background: #61DAFB; color: #000; }
+        .tag-node { background: #339933; color: #fff; }
+        .tag-html { background: #E34F26; color: #fff; }
+        .tag-css { background: #1572B6; color: #fff; }
+        .tag-security { background: #4A90D9; color: #fff; }
+        .tag-devops { background: #FF6B6B; color: #fff; }
+
+        .search-box { width: 100%; padding: 0.8rem; border: 2px solid var(--border); border-radius: 8px; font-size: 1rem; margin-bottom: 1rem; outline: none; background: var(--bg); color: var(--text); }
+        .search-box:focus { border-color: var(--primary); }
+        .word-count { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem; }
+
+        .btn { background: var(--primary); color: white; border: none; padding: 0.7rem 1rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; width: 100%; margin-bottom: 0.5rem; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .btn:active { transform: scale(0.97); }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-success { background: var(--success); }
+        .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.8rem; width: auto; }
+        .btn-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .btn-group .btn { flex: 1; }
+
+        .audio-group { display: flex; gap: 0.5rem; margin: 0.5rem 0; flex-wrap: wrap; }
+        .btn-audio { background: var(--bg); border: 1px solid var(--border); padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer; flex: 1; min-width: 60px; color: var(--text); transition: all 0.2s; }
+        .btn-audio:active { background: var(--primary); color: white; }
+
+        .progress-bar { width: 100%; height: 4px; background: var(--border); border-radius: 2px; margin-bottom: 1rem; overflow: hidden; }
+        .progress-bar-fill { height: 100%; background: var(--primary); transition: width 0.5s; width: 0%; }
+
+        .score-display { background: var(--primary); color: white; padding: 0.5rem; border-radius: 8px; text-align: center; font-weight: 600; margin-bottom: 1rem; }
+
+        .quiz-input { width: 100%; padding: 0.8rem; border: 2px solid var(--border); border-radius: 8px; font-size: 1rem; margin: 0.8rem 0; outline: none; font-family: 'Courier New', monospace; background: var(--bg); color: var(--text); }
+        .quiz-input:focus { border-color: var(--primary); }
+        .quiz-feedback { padding: 0.8rem; border-radius: 8px; font-weight: 600; margin-top: 0.5rem; display: none; }
+        .quiz-feedback.correct { background: #D1FAE5; color: var(--success); display: block; }
+        .quiz-feedback.wrong { background: #FEE2E2; color: var(--danger); display: block; }
+
+        .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: var(--text); color: white; padding: 0.8rem 1.5rem; border-radius: 8px; font-size: 0.9rem; z-index: 2000; opacity: 0; transition: opacity 0.3s; pointer-events: none; max-width: 90%; text-align: center; }
+        .toast.show { opacity: 1; }
+
+        nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card-bg); display: flex; border-top: 1px solid var(--border); z-index: 1000; transition: background var(--transition); }
+        .nav-item { flex: 1; text-align: center; padding: 0.6rem 0; background: none; border: none; font-size: 0.6rem; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
+        .nav-item.active { color: var(--primary); font-weight: 700; }
+        .nav-item div { font-size: 1.2rem; margin-bottom: 2px; }
+
+        .flashcard-container { perspective: 1000px; height: 220px; margin: 1rem 0; }
+        .flashcard { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.6s; cursor: pointer; }
+        .flashcard.flipped { transform: rotateY(180deg); }
+        .flashcard-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: var(--radius); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; background: var(--card-bg); border: 2px solid var(--primary); box-shadow: var(--shadow); }
+        .flashcard-face.back { transform: rotateY(180deg); background: var(--primary); color: white; }
+        .flashcard-face .big-word { font-size: 2rem; font-weight: 700; }
+        .flashcard-face .small-hint { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; }
+        .flashcard-face .phonetic-display { font-size: 1rem; color: var(--warning); margin-top: 0.3rem; }
+        .flashcard-face.back .small-hint { color: rgba(255,255,255,0.8); }
+        .flashcard-face.back .phonetic-display { color: rgba(255,255,255,0.9); }
+
+        .avatar { width: 70px; height: 70px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 0.8rem; border: 3px solid var(--primary); }
+        .avatar.speaking { animation: pulse 0.8s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 var(--primary-light); } 50% { transform: scale(1.05); box-shadow: 0 0 20px var(--primary-light); } }
+        .status-badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; background: var(--border); color: var(--text-muted); margin-bottom: 0.8rem; }
+        .status-badge.active { background: var(--primary-light); color: var(--primary-dark); animation: pulse 1.5s infinite; }
+        .question-box { font-size: 1rem; font-weight: 600; padding: 0.5rem; background: var(--bg); border-radius: 8px; margin-bottom: 0.8rem; min-height: 3em; }
+        .transcript-box { background: var(--bg); padding: 0.8rem; border-radius: 8px; min-height: 70px; font-size: 0.9rem; color: var(--text-muted); border: 1px dashed var(--border); margin-bottom: 0.8rem; }
+
+        .filter-buttons { display: flex; gap: 0.3rem; margin-bottom: 1rem; flex-wrap: wrap; }
+
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr 1fr 1fr; }
+            .audio-group { flex-wrap: wrap; }
+            .btn-audio { flex: 1 1 30%; }
+            .flashcard-container { height: 180px; }
+            .flashcard-face .big-word { font-size: 1.5rem; }
+            .filter-buttons { gap: 0.2rem; }
+            .filter-buttons .btn-sm { font-size: 0.6rem; padding: 0.2rem 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-row">
+            <h1>💻 Dev <span>English Pro</span></h1>
+            <div class="header-actions">
+                <button class="header-btn" onclick="toggleTheme()">🌓</button>
+                <button class="header-btn" onclick="resetProgress()">🔄</button>
+            </div>
+        </div>
+        <p>101 mots • Définitions • Traductions • Prononciations • Audio</p>
+    </header>
+
+    <div class="container">
+
+        <!-- STATS -->
+        <div class="stats-grid">
+            <div class="stat-item"><div class="number" id="totalWords">0</div><div class="label">Mots appris</div></div>
+            <div class="stat-item"><div class="number" id="totalScore">0</div><div class="label">Score</div></div>
+            <div class="stat-item"><div class="number" id="totalWordsCount">101</div><div class="label">Total mots</div></div>
+        </div>
+
+        <div class="progress-bar"><div class="progress-bar-fill" id="progress-fill"></div></div>
+
+        <!-- TAB 1: VOCABULAIRE -->
+        <div id="tab-vocab" class="tab-content active">
+            <div class="card">
+                <div class="card-title">📚 101 mots techniques</div>
+                <div class="filter-buttons">
+                    <button class="btn btn-sm btn-outline" onclick="filterByDifficulty('all')">Tous</button>
+                    <button class="btn btn-sm btn-outline" onclick="filterByDifficulty('easy')">🟢 Facile</button>
+                    <button class="btn btn-sm btn-outline" onclick="filterByDifficulty('medium')">🟡 Moyen</button>
+                    <button class="btn btn-sm btn-outline" onclick="filterByDifficulty('hard')">🔴 Difficile</button>
+                    <button class="btn btn-sm btn-outline" onclick="filterLearned()">✅ Appris</button>
+                </div>
+                <input type="text" class="search-box" id="searchVocab" placeholder="🔍 Rechercher un mot..." onkeyup="filterVocab()">
+                <div class="word-count" id="vocabCount"></div>
+                <div id="vocab-container"></div>
+            </div>
+        </div>
+
+        <!-- TAB 2: FLASHCARDS -->
+        <div id="tab-flashcards" class="tab-content">
+            <div class="card">
+                <div class="card-title">🃏 Flashcards</div>
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="flashcard-face front">
+                            <div class="big-word" id="flashcardWord">Click</div>
+                            <div class="phonetic-display" id="flashcardPhonetic">/klɪk/</div>
+                            <div class="small-hint" id="flashcardHint">👆 Appuyez pour voir la définition</div>
+                        </div>
+                        <div class="flashcard-face back">
+                            <div class="big-word" id="flashcardDef">Définition</div>
+                            <div class="phonetic-display" id="flashcardTranslation">Traduction</div>
+                            <div class="small-hint" id="flashcardExample">💻 Exemple</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-outline" onclick="prevCard()">◀ Précédent</button>
+                    <button class="btn btn-success" onclick="nextCard()">Suivant ▶</button>
+                </div>
+                <div style="text-align:center;margin-top:0.5rem;color:var(--text-muted);font-size:0.85rem;">
+                    <span id="cardCounter">1 / 101</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: QUIZ -->
+        <div id="tab-quiz" class="tab-content">
+            <div class="score-display">
+                🏆 Score : <span id="score-value">0</span> / <span id="total-questions">101</span>
+            </div>
+            <div class="card">
+                <div class="card-title">✍️ Quiz</div>
+                <p id="quiz-instruction" style="font-weight:600;margin-bottom:0.5rem;">Écoutez le mot et écrivez-le :</p>
+                <div class="audio-group">
+                    <button class="btn-audio" onclick="playQuizAudio(1.0)">🔊 Normal</button>
+                    <button class="btn-audio" onclick="playQuizAudio(0.4)">🐢 Lent</button>
+                    <button class="btn-audio" onclick="playQuizSyllables()">🧩 Syllabes</button>
+                </div>
+                <p style="color:var(--text-muted);font-size:0.85rem;" id="quiz-hint">Définition : [...]</p>
+                <p style="color:var(--text-muted);font-size:0.85rem;" id="quiz-translation">Traduction : [...]</p>
+                <p style="color:var(--warning);font-size:0.8rem;" id="quiz-pronunciation">Prononciation : [...]</p>
+                <input type="text" class="quiz-input" id="quiz-input" placeholder="Tapez le mot en anglais..." autocomplete="off">
+                <button class="btn btn-success" onclick="checkQuizAnswer()">✅ Valider</button>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+                <button id="btn-next-quiz" class="btn btn-outline" onclick="nextQuizQuestion()" style="display:none;margin-top:0.8rem;">➔ Question suivante</button>
+            </div>
+        </div>
+
+        <!-- TAB 4: PRATIQUE -->
+        <div id="tab-speaking" class="tab-content">
+            <div class="card" style="text-align:center;">
+                <div class="avatar" id="avatar">👨‍💻</div>
+                <div id="status-badge" class="status-badge">Prêt</div>
+                <div class="question-box" id="question-display">Cliquez sur "Commencer" pour pratiquer.</div>
+                <div class="transcript-box" id="transcript-display"><i>Votre réponse s'affichera ici...</i></div>
+                <button class="btn btn-success" id="btn-start" onclick="startSpeaking()">🎙️ Commencer</button>
+                <button class="btn btn-outline" id="btn-mic" onclick="toggleMic()" style="display:none;">🎤 Parler</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <nav>
+        <button class="nav-item active" onclick="switchTab('vocab', this)"><div>📚</div>Vocab</button>
+        <button class="nav-item" onclick="switchTab('flashcards', this)"><div>🃏</div>Flash</button>
+        <button class="nav-item" onclick="switchTab('quiz', this)"><div>✍️</div>Quiz</button>
+        <button class="nav-item" onclick="switchTab('speaking', this)"><div>🎙️</div>Pratique</button>
+    </nav>
+
+    <script>
+        // ================================================================
+        // 101 MOTS COMPLETS - DÉFINITIONS, TRADUCTIONS, PRONONCIATIONS
+        // ================================================================
+        const vocabData = [
+            // ========== FACILE (20 mots) ==========
+            {
+                word: "Bug",
+                phonetic: "/bʌɡ/",
+                pronunciationGuide: "Beug - comme 'beugle' sans le 'le'",
+                definitionEN: "An error or flaw in software that causes unexpected behavior",
+                definitionFR: "Une erreur ou faille dans un logiciel qui cause un comportement inattendu",
+                example: "I found a bug in the login function.",
+                tags: ["js", "py", "git"],
+                difficulty: "easy",
+                syllables: ["BUG"]
+            },
+            {
+                word: "Code",
+                phonetic: "/koʊd/",
+                pronunciationGuide: "Kode - comme 'code' en français mais avec un 'o' plus long",
+                definitionEN: "Text written in a programming language",
+                definitionFR: "Texte écrit dans un langage de programmation",
+                example: "Write clean and readable code.",
+                tags: ["js", "py", "html"],
+                difficulty: "easy",
+                syllables: ["CODE"]
+            },
+            {
+                word: "Log",
+                phonetic: "/lɒɡ/",
+                pronunciationGuide: "Logue - comme 'logique' sans 'ique'",
+                definitionEN: "To record information about events that occur in a system",
+                definitionFR: "Enregistrer des informations sur les événements qui se produisent dans un système",
+                example: "Log the error to the console.",
+                tags: ["js", "py", "node"],
+                difficulty: "easy",
+                syllables: ["LOG"]
+            },
+            {
+                word: "Loop",
+                phonetic: "/luːp/",
+                pronunciationGuide: "Loupe - comme 'loupe' en français",
+                definitionEN: "A programming structure that repeats a block of code multiple times",
+                definitionFR: "Une structure de programmation qui répète un bloc de code plusieurs fois",
+                example: "Use a for loop to iterate.",
+                tags: ["js", "py"],
+                difficulty: "easy",
+                syllables: ["LOOP"]
+            },
+            {
+                word: "Return",
+                phonetic: "/rɪˈtɜːrn/",
+                pronunciationGuide: "Ri-teurn - 'ri' comme 'rire', 'teurn' comme 'retour'",
+                definitionEN: "To send back a value from a function to the code that called it",
+                definitionFR: "Renvoyer une valeur d'une fonction vers le code qui l'a appelée",
+                example: "The function returns the result.",
+                tags: ["js", "py"],
+                difficulty: "easy",
+                syllables: ["RE", "TURN"]
+            },
+            {
+                word: "Variable",
+                phonetic: "/ˈveə.ri.ə.bəl/",
+                pronunciationGuide: "Vé-ri-a-beul - 'vé' comme 'verre'",
+                definitionEN: "A container that stores a value that can change during program execution",
+                definitionFR: "Un conteneur qui stocke une valeur qui peut changer pendant l'exécution du programme",
+                example: "Declare the variable with let.",
+                tags: ["js", "py"],
+                difficulty: "easy",
+                syllables: ["VA", "RI", "A", "BLE"]
+            },
+            {
+                word: "Function",
+                phonetic: "/ˈfʌŋk.ʃən/",
+                pronunciationGuide: "Fonkc-chene - comme 'fonction' en français",
+                definitionEN: "A reusable block of code that performs a specific task",
+                definitionFR: "Un bloc de code réutilisable qui effectue une tâche spécifique",
+                example: "This function handles authentication.",
+                tags: ["js", "py"],
+                difficulty: "easy",
+                syllables: ["FUNC", "TION"]
+            },
+            {
+                word: "Array",
+                phonetic: "/əˈreɪ/",
+                pronunciationGuide: "A-ré - comme 'arrêt' sans le 't' final",
+                definitionEN: "An ordered list of values stored in a single variable",
+                definitionFR: "Une liste ordonnée de valeurs stockées dans une seule variable",
+                example: "Iterate over the array.",
+                tags: ["js", "py"],
+                difficulty: "easy",
+                syllables: ["AR", "RAY"]
+            },
+            {
+                word: "String",
+                phonetic: "/strɪŋ/",
+                pronunciationGuide: "Strigne - comme 'string' en anglais",
+                definitionEN: "A sequence of characters used to represent text",
+                definitionFR: "Une séquence de caractères utilisée pour représenter du texte",
+                example: "The string contains the user's name.",
+                tags: ["js", "py"],
+                difficulty: "easy",
+                syllables: ["STRING"]
+            },
+            {
+                word: "Integer",
+                phonetic: "/ˈɪn.tɪ.dʒər/",
+                pronunciationGuide: "In-ti-djere - 'in' comme 'intérieur'",
+                definitionEN: "A whole number without a fractional part",
+                definitionFR: "Un nombre entier sans partie fractionnaire",
+                example: "The function expects an integer.",
+                tags: ["js", "py"],
+                difficulty: "easy",
+                syllables: ["IN", "TE", "GER"]
+            },
+            {
+                word: "App",
+                phonetic: "/æp/",
+                pronunciationGuide: "Ape - comme 'apple' sans le 'le'",
+                definitionEN: "A software application, especially for mobile devices",
+                definitionFR: "Une application logicielle, en particulier pour les appareils mobiles",
+                example: "Download the app from the store.",
+                tags: ["js", "react", "node"],
+                difficulty: "easy",
+                syllables: ["APP"]
+            },
+            {
+                word: "Click",
+                phonetic: "/klɪk/",
+                pronunciationGuide: "Klike - comme 'clique' en français",
+                definitionEN: "To press and release a mouse button or tap on a screen",
+                definitionFR: "Appuyer et relâcher un bouton de souris ou taper sur un écran",
+                example: "Click the button to submit.",
+                tags: ["js", "html"],
+                difficulty: "easy",
+                syllables: ["CLICK"]
+            },
+            {
+                word: "Data",
+                phonetic: "/ˈdeɪ.tə/",
+                pronunciationGuide: "Dé-ta - 'dé' comme 'dé' + 'ta'",
+                definitionEN: "Information stored and processed by a computer",
+                definitionFR: "Des informations stockées et traitées par un ordinateur",
+                example: "Store the data in the database.",
+                tags: ["js", "py", "sql"],
+                difficulty: "easy",
+                syllables: ["DAY", "TA"]
+            },
+            {
+                word: "File",
+                phonetic: "/faɪl/",
+                pronunciationGuide: "Faïle - comme 'file' en français",
+                definitionEN: "A container for storing digital information on a computer",
+                definitionFR: "Un conteneur pour stocker des informations numériques sur un ordinateur",
+                example: "Upload the file to the server.",
+                tags: ["js", "py", "node"],
+                difficulty: "easy",
+                syllables: ["FILE"]
+            },
+            {
+                word: "Input",
+                phonetic: "/ˈɪn.pʊt/",
+                pronunciationGuide: "In-poute - 'in' comme 'intérieur'",
+                definitionEN: "Data entered into a computer or program for processing",
+                definitionFR: "Des données entrées dans un ordinateur ou un programme pour être traitées",
+                example: "Take the user input.",
+                tags: ["js", "py", "html"],
+                difficulty: "easy",
+                syllables: ["IN", "PUT"]
+            },
+            {
+                word: "Output",
+                phonetic: "/ˈaʊt.pʊt/",
+                pronunciationGuide: "Aoute-poute - 'aoute' comme 'août'",
+                definitionEN: "Data produced by a computer or program as a result of processing",
+                definitionFR: "Des données produites par un ordinateur ou un programme à la suite d'un traitement",
+                example: "Display the output on screen.",
+                tags: ["js", "py"],
+                difficulty: "easy",
+                syllables: ["OUT", "PUT"]
+            },
+            {
+                word: "Page",
+                phonetic: "/peɪdʒ/",
+                pronunciationGuide: "Pédje - comme 'page' en anglais",
+                definitionEN: "A document or webpage displayed in a browser",
+                definitionFR: "Un document ou une page web affiché dans un navigateur",
+                example: "Refresh the web page.",
+                tags: ["html", "js"],
+                difficulty: "easy",
+                syllables: ["PAGE"]
+            },
+            {
+                word: "Save",
+                phonetic: "/seɪv/",
+                pronunciationGuide: "Sév - comme 'sève' en français",
+                definitionEN: "To store data permanently on a storage device",
+                definitionFR: "Stocker des données de manière permanente sur un périphérique de stockage",
+                example: "Save your changes.",
+                tags: ["js", "git"],
+                difficulty: "easy",
+                syllables: ["SAVE"]
+            },
+            {
+                word: "Search",
+                phonetic: "/sɜːrtʃ/",
+                pronunciationGuide: "Sertche - 'sert' + 'che'",
+                definitionEN: "To look for specific information in a dataset or database",
+                definitionFR: "Chercher des informations spécifiques dans un ensemble de données ou une base de données",
+                example: "Search for the keyword.",
+                tags: ["js", "html"],
+                difficulty: "easy",
+                syllables: ["SEARCH"]
+            },
+            {
+                word: "Server",
+                phonetic: "/ˈsɜːr.vər/",
+                pronunciationGuide: "Ser-veur - comme 'serveur' en français",
+                definitionEN: "A computer that provides services or resources to other computers",
+                definitionFR: "Un ordinateur qui fournit des services ou des ressources à d'autres ordinateurs",
+                example: "The server is running.",
+                tags: ["node", "py"],
+                difficulty: "easy",
+                syllables: ["SER", "VER"]
+            },
+
+            // ========== MOYEN (36 mots) ==========
+            {
+                word: "API",
+                phonetic: "/ˌeɪ.piːˈaɪ/",
+                pronunciationGuide: "A-P-I - épeler les lettres",
+                definitionEN: "Application Programming Interface - a set of rules for building software",
+                definitionFR: "Interface de Programmation d'Application - un ensemble de règles pour construire des logiciels",
+                example: "We're building a RESTful API.",
+                tags: ["js", "node"],
+                difficulty: "medium",
+                syllables: ["A", "P", "I"]
+            },
+            {
+                word: "Backend",
+                phonetic: "/ˈbæk.ɛnd/",
+                pronunciationGuide: "Bak-ende - 'bak' comme 'back' anglais",
+                definitionEN: "The server-side part of an application that handles data processing",
+                definitionFR: "La partie serveur d'une application qui gère le traitement des données",
+                example: "The backend handles data processing.",
+                tags: ["node", "py"],
+                difficulty: "medium",
+                syllables: ["BACK", "END"]
+            },
+            {
+                word: "Frontend",
+                phonetic: "/ˈfrʌnt.ɛnd/",
+                pronunciationGuide: "Front-ende - comme 'front' anglais",
+                definitionEN: "The client-side part of an application that users interact with",
+                definitionFR: "La partie client d'une application avec laquelle les utilisateurs interagissent",
+                example: "I work on the frontend with React.",
+                tags: ["js", "react", "html"],
+                difficulty: "medium",
+                syllables: ["FRONT", "END"]
+            },
+            {
+                word: "Database",
+                phonetic: "/ˈdeɪ.tə.beɪs/",
+                pronunciationGuide: "Dé-ta-béce - 'dé' + 'ta' + 'béce'",
+                definitionEN: "An organized collection of data stored electronically",
+                definitionFR: "Une collection organisée de données stockées électroniquement",
+                example: "The database stores user information.",
+                tags: ["sql", "node"],
+                difficulty: "medium",
+                syllables: ["DAY", "TA", "BASE"]
+            },
+            {
+                word: "Commit",
+                phonetic: "/kəˈmɪt/",
+                pronunciationGuide: "Ke-mite - 'ke' comme 'que'",
+                definitionEN: "To save changes to a version control system like Git",
+                definitionFR: "Enregistrer des changements dans un système de contrôle de version comme Git",
+                example: "Commit your changes before pulling.",
+                tags: ["git"],
+                difficulty: "medium",
+                syllables: ["COM", "MIT"]
+            },
+            {
+                word: "Deploy",
+                phonetic: "/dɪˈplɔɪ/",
+                pronunciationGuide: "Di-ploï - 'di' comme 'de'",
+                definitionEN: "To release software to a production environment",
+                definitionFR: "Mettre un logiciel en production",
+                example: "We will deploy on Friday.",
+                tags: ["js", "node"],
+                difficulty: "medium",
+                syllables: ["DE", "PLOY"]
+            },
+            {
+                word: "Debug",
+                phonetic: "/diːˈbʌɡ/",
+                pronunciationGuide: "Di-beug - 'beug' comme 'bug'",
+                definitionEN: "To find and fix errors in software code",
+                definitionFR: "Trouver et corriger les erreurs dans le code logiciel",
+                example: "Debug this memory leak.",
+                tags: ["js", "py"],
+                difficulty: "medium",
+                syllables: ["DE", "BUG"]
+            },
+            {
+                word: "Merge",
+                phonetic: "/mɜːrdʒ/",
+                pronunciationGuide: "Mer-dje - 'mer' comme 'mer'",
+                definitionEN: "To combine changes from different branches in version control",
+                definitionFR: "Combiner les changements de différentes branches dans le contrôle de version",
+                example: "Merge the feature branch.",
+                tags: ["git"],
+                difficulty: "medium",
+                syllables: ["MERGE"]
+            },
+            {
+                word: "Refactor",
+                phonetic: "/riːˈfæk.tər/",
+                pronunciationGuide: "Ri-fak-teur - 'ri' comme 'rire'",
+                definitionEN: "To restructure existing code without changing its external behavior",
+                definitionFR: "Restructurer le code existant sans changer son comportement externe",
+                example: "Refactor this component.",
+                tags: ["js", "py", "react"],
+                difficulty: "medium",
+                syllables: ["RE", "FAC", "TOR"]
+            },
+            {
+                word: "Render",
+                phonetic: "/ˈrɛn.dər/",
+                pronunciationGuide: "Ren-deur - comme 'rendre' en français",
+                definitionEN: "To display content on a screen or output device",
+                definitionFR: "Afficher du contenu à l'écran ou sur un périphérique de sortie",
+                example: "The component renders a list.",
+                tags: ["js", "react"],
+                difficulty: "medium",
+                syllables: ["REN", "DER"]
+            },
+            {
+                word: "Endpoint",
+                phonetic: "/ˈɛnd.pɔɪnt/",
+                pronunciationGuide: "Ende-poïnte - 'ende' + 'poïnte'",
+                definitionEN: "A URL that serves as an access point to an API",
+                definitionFR: "Une URL qui sert de point d'accès à une API",
+                example: "The endpoint returns JSON.",
+                tags: ["js", "node"],
+                difficulty: "medium",
+                syllables: ["END", "POINT"]
+            },
+            {
+                word: "Branch",
+                phonetic: "/bræntʃ/",
+                pronunciationGuide: "Branche - comme 'branche' en français",
+                definitionEN: "A separate line of development in version control",
+                definitionFR: "Une ligne de développement séparée dans le contrôle de version",
+                example: "Create a new branch.",
+                tags: ["git"],
+                difficulty: "medium",
+                syllables: ["BRANCH"]
+            },
+            {
+                word: "Repository",
+                phonetic: "/rɪˈpɒz.ɪ.tər.i/",
+                pronunciationGuide: "Ri-po-zi-teu-ri",
+                definitionEN: "A storage location for software packages or source code",
+                definitionFR: "Un emplacement de stockage pour des paquets logiciels ou du code source",
+                example: "Push to the repository.",
+                tags: ["git"],
+                difficulty: "medium",
+                syllables: ["RE", "PO", "SI", "TO", "RY"]
+            },
+            {
+                word: "Library",
+                phonetic: "/ˈlaɪ.brer.i/",
+                pronunciationGuide: "Laï-bre-ri - 'laï' comme 'l'ail'",
+                definitionEN: "A collection of reusable functions and classes",
+                definitionFR: "Une collection de fonctions et de classes réutilisables",
+                example: "Import the library.",
+                tags: ["js", "py"],
+                difficulty: "medium",
+                syllables: ["LI", "BRA", "RY"]
+            },
+            {
+                word: "Framework",
+                phonetic: "/ˈfreɪm.wɜːrk/",
+                pronunciationGuide: "Fréme-ouèrk - 'fréme' comme 'frame'",
+                definitionEN: "A comprehensive structure for building software applications",
+                definitionFR: "Une structure complète pour construire des applications logicielles",
+                example: "We use React as our framework.",
+                tags: ["js", "react"],
+                difficulty: "medium",
+                syllables: ["FRAME", "WORK"]
+            },
+            {
+                word: "Cache",
+                phonetic: "/kæʃ/",
+                pronunciationGuide: "Kache - comme 'cache' en anglais",
+                definitionEN: "A temporary storage area for frequently accessed data",
+                definitionFR: "Une zone de stockage temporaire pour des données fréquemment consultées",
+                example: "Clear the cache memory.",
+                tags: ["js", "node"],
+                difficulty: "medium",
+                syllables: ["CACHE"]
+            },
+            {
+                word: "Client",
+                phonetic: "/ˈklaɪ.ənt/",
+                pronunciationGuide: "Klaï-ente - 'klaï' comme 'client'",
+                definitionEN: "A device or software that accesses a server's services",
+                definitionFR: "Un appareil ou logiciel qui accède aux services d'un serveur",
+                example: "The client sends a request.",
+                tags: ["js", "node"],
+                difficulty: "medium",
+                syllables: ["CLI", "ENT"]
+            },
+            {
+                word: "Cloud",
+                phonetic: "/klaʊd/",
+                pronunciationGuide: "Klaoude - comme 'cloud' en anglais",
+                definitionEN: "Remote servers and services accessed via the internet",
+                definitionFR: "Des serveurs et services distants accessibles via internet",
+                example: "Store files in the cloud.",
+                tags: ["devops"],
+                difficulty: "medium",
+                syllables: ["CLOUD"]
+            },
+            {
+                word: "Command",
+                phonetic: "/kəˈmænd/",
+                pronunciationGuide: "Ke-mande - 'mande' comme 'mander'",
+                definitionEN: "An instruction given to a computer to perform an action",
+                definitionFR: "Une instruction donnée à un ordinateur pour effectuer une action",
+                example: "Run the command in terminal.",
+                tags: ["js", "py"],
+                difficulty: "medium",
+                syllables: ["COM", "MAND"]
+            },
+            {
+                word: "Console",
+                phonetic: "/kənˈsoʊl/",
+                pronunciationGuide: "Kon-sole - comme 'console' en français",
+                definitionEN: "A text-based interface for interacting with a computer system",
+                definitionFR: "Une interface textuelle pour interagir avec un système informatique",
+                example: "Check the console for errors.",
+                tags: ["js", "py"],
+                difficulty: "medium",
+                syllables: ["CON", "SOLE"]
+            },
+            {
+                word: "Cursor",
+                phonetic: "/ˈkɜːr.sər/",
+                pronunciationGuide: "Keur-seur - 'keur' comme 'cœur'",
+                definitionEN: "A visual indicator on screen showing where input will occur",
+                definitionFR: "Un indicateur visuel à l'écran montrant où l'entrée va se produire",
+                example: "Move the cursor to the input.",
+                tags: ["js", "html"],
+                difficulty: "medium",
+                syllables: ["CUR", "SOR"]
+            },
+            {
+                word: "Device",
+                phonetic: "/dɪˈvaɪs/",
+                pronunciationGuide: "Di-vaïce - 'vaïce' comme 'vice'",
+                definitionEN: "A physical piece of computer hardware",
+                definitionFR: "Un élément matériel physique d'un ordinateur",
+                example: "Connect the device.",
+                tags: ["js", "node"],
+                difficulty: "medium",
+                syllables: ["DE", "VICE"]
+            },
+            {
+                word: "Domain",
+                phonetic: "/dəˈmeɪn/",
+                pronunciationGuide: "De-méne - 'méne' comme 'maine'",
+                definitionEN: "A unique name that identifies a website on the internet",
+                definitionFR: "Un nom unique qui identifie un site web sur internet",
+                example: "Register the domain name.",
+                tags: ["js", "node"],
+                difficulty: "medium",
+                syllables: ["DO", "MAIN"]
+            },
+            {
+                word: "Event",
+                phonetic: "/ɪˈvent/",
+                pronunciationGuide: "I-vente - 'i' comme 'il'",
+                definitionEN: "An action or occurrence recognized by a program",
+                definitionFR: "Une action ou occurrence reconnue par un programme",
+                example: "Handle the click event.",
+                tags: ["js", "html"],
+                difficulty: "medium",
+                syllables: ["E", "VENT"]
+            },
+            {
+                word: "Filter",
+                phonetic: "/ˈfɪl.tər/",
+                pronunciationGuide: "Fil-teur - comme 'filtre' en français",
+                definitionEN: "A mechanism to select or exclude data based on criteria",
+                definitionFR: "Un mécanisme pour sélectionner ou exclure des données en fonction de critères",
+                example: "Apply the filter to data.",
+                tags: ["js", "py"],
+                difficulty: "medium",
+                syllables: ["FIL", "TER"]
+            },
+            {
+                word: "Format",
+                phonetic: "/ˈfɔːr.mæt/",
+                pronunciationGuide: "For-mat - comme 'format' en français",
+                definitionEN: "The structure or arrangement of data",
+                definitionFR: "La structure ou l'agencement des données",
+                example: "Format the output properly.",
+                tags: ["js", "py"],
+                difficulty: "medium",
+                syllables: ["FOR", "MAT"]
+            },
+            {
+                word: "Host",
+                phonetic: "/hoʊst/",
+                pronunciationGuide: "Hoste - comme 'hôte' en français",
+                definitionEN: "A computer that provides services to other computers",
+                definitionFR: "Un ordinateur qui fournit des services à d'autres ordinateurs",
+                example: "Configure the host settings.",
+                tags: ["node", "devops"],
+                difficulty: "medium",
+                syllables: ["HOST"]
+            },
+            {
+                word: "Index",
+                phonetic: "/ˈɪn.deks/",
+                pronunciationGuide: "In-dexe - comme 'index' en français",
+                definitionEN: "A data structure that improves search speed",
+                definitionFR: "Une structure de données qui améliore la vitesse de recherche",
+                example: "Create an index for speed.",
+                tags: ["sql", "js"],
+                difficulty: "medium",
+                syllables: ["IN", "DEX"]
+            },
+            {
+                word: "Kernel",
+                phonetic: "/ˈkɜːr.nəl/",
+                pronunciationGuide: "Keur-nel - 'keur' comme 'cœur'",
+                definitionEN: "The core of an operating system that manages resources",
+                definitionFR: "Le cœur d'un système d'exploitation qui gère les ressources",
+                example: "Access the kernel memory.",
+                tags: ["py", "devops"],
+                difficulty: "medium",
+                syllables: ["KER", "NEL"]
+            },
+            {
+                word: "Memory",
+                phonetic: "/ˈmem.ər.i/",
+                pronunciationGuide: "Mé-meu-ri - comme 'mémoire' en français",
+                definitionEN: "The component that stores data for processing",
+                definitionFR: "Le composant qui stocke les données pour le traitement",
+                example: "Allocate memory for the process.",
+                tags: ["js", "py"],
+                difficulty: "medium",
+                syllables: ["MEM", "O", "RY"]
+            },
+            {
+                word: "Module",
+                phonetic: "/ˈmɒd.juːl/",
+                pronunciationGuide: "Mod-oule - 'mod' comme 'modèle'",
+                definitionEN: "A self-contained unit of code that can be reused",
+                definitionFR: "Une unité de code autonome qui peut être réutilisée",
+                example: "Import the module.",
+                tags: ["js", "py"],
+                difficulty: "medium",
+                syllables: ["MOD", "ULE"]
+            },
+            {
+                word: "Network",
+                phonetic: "/ˈnet.wɜːrk/",
+                pronunciationGuide: "Nète-ouèrk - 'nète' comme 'nette'",
+                definitionEN: "A group of interconnected computers that share resources",
+                definitionFR: "Un groupe d'ordinateurs interconnectés qui partagent des ressources",
+                example: "Connect to the network.",
+                tags: ["node", "devops"],
+                difficulty: "medium",
+                syllables: ["NET", "WORK"]
+            },
+            {
+                word: "Packet",
+                phonetic: "/ˈpæk.ɪt/",
+                pronunciationGuide: "Pa-kite - 'pa' comme 'paquet'",
+                definitionEN: "A unit of data transmitted over a network",
+                definitionFR: "Une unité de données transmise sur un réseau",
+                example: "Send the packet.",
+                tags: ["node", "devops"],
+                difficulty: "medium",
+                syllables: ["PACK", "ET"]
+            },
+            {
+                word: "Path",
+                phonetic: "/pæθ/",
+                pronunciationGuide: "Passe - comme 'path' anglais",
+                definitionEN: "The route to a specific file or directory",
+                definitionFR: "Le chemin vers un fichier ou un répertoire spécifique",
+                example: "Set the file path.",
+                tags: ["js", "py"],
+                difficulty: "medium",
+                syllables: ["PATH"]
+            },
+            {
+                word: "Port",
+                phonetic: "/pɔːrt/",
+                pronunciationGuide: "Porte - comme 'port' en français",
+                definitionEN: "A communication endpoint for network connections",
+                definitionFR: "Un point de communication pour les connexions réseau",
+                example: "Open the port.",
+                tags: ["node", "devops"],
+                difficulty: "medium",
+                syllables: ["PORT"]
+            },
+
+            // ========== DIFFICILE (45 mots) ==========
+            {
+                word: "Algorithm",
+                phonetic: "/ˈæl.ɡə.rɪ.ðəm/",
+                pronunciationGuide: "Al-go-ri-dème - 'dème' comme 'thème'",
+                definitionEN: "A step-by-step procedure for solving a problem",
+                definitionFR: "Une procédure étape par étape pour résoudre un problème",
+                example: "Optimize the sorting algorithm.",
+                tags: ["js", "py"],
+                difficulty: "hard",
+                syllables: ["AL", "GO", "RI", "THM"]
+            },
+            {
+                word: "Asynchronous",
+                phonetic: "/eɪˈsɪŋ.krə.nəs/",
+                pronunciationGuide: "A-sine-cro-nousse - 'sine' comme 'signe'",
+                definitionEN: "Operations that don't block execution while waiting",
+                definitionFR: "Des opérations qui ne bloquent pas l'exécution en attendant",
+                example: "Use async/await for asynchronous operations.",
+                tags: ["js", "node"],
+                difficulty: "hard",
+                syllables: ["A", "SYN", "CHRO", "NOUS"]
+            },
+            {
+                word: "Callback",
+                phonetic: "/ˈkɔːl.bæk/",
+                pronunciationGuide: "Cole-bak - 'cole' comme 'colle'",
+                definitionEN: "A function passed as an argument to be executed later",
+                definitionFR: "Une fonction passée en argument pour être exécutée plus tard",
+                example: "The callback executes after the API call.",
+                tags: ["js", "node"],
+                difficulty: "hard",
+                syllables: ["CALL", "BACK"]
+            },
+            {
+                word: "Promise",
+                phonetic: "/ˈprɒm.ɪs/",
+                pronunciationGuide: "Pro-misse - 'pro' comme 'promesse'",
+                definitionEN: "An object representing the future result of an operation",
+                definitionFR: "Un objet représentant le résultat futur d'une opération",
+                example: "The function returns a promise.",
+                tags: ["js"],
+                difficulty: "hard",
+                syllables: ["PROM", "ISE"]
+            },
+            {
+                word: "Syntax",
+                phonetic: "/ˈsɪn.tæks/",
+                pronunciationGuide: "Sine-taxe - 'sine' comme 'signe'",
+                definitionEN: "The set of rules defining how code should be written",
+                definitionFR: "L'ensemble des règles définissant comment le code doit être écrit",
+                example: "Check the syntax of your code.",
+                tags: ["js", "py", "html", "css"],
+                difficulty: "hard",
+                syllables: ["SYN", "TAX"]
+            },
+            {
+                word: "Runtime",
+                phonetic: "/ˈrʌn.taɪm/",
+                pronunciationGuide: "Rone-taïme - 'rone' comme 'run'",
+                definitionEN: "The period during which a program is executing",
+                definitionFR: "La période pendant laquelle un programme s'exécute",
+                example: "The error occurs at runtime.",
+                tags: ["js", "node", "py"],
+                difficulty: "hard",
+                syllables: ["RUN", "TIME"]
+            },
+            {
+                word: "Compile",
+                phonetic: "/kəmˈpaɪl/",
+                pronunciationGuide: "Com-païle - comme 'compiler'",
+                definitionEN: "To convert source code into machine language",
+                definitionFR: "Convertir du code source en langage machine",
+                example: "TypeScript compiles to JavaScript.",
+                tags: ["js"],
+                difficulty: "hard",
+                syllables: ["COM", "PILE"]
+            },
+            {
+                word: "Debugger",
+                phonetic: "/diːˈbʌɡ.ər/",
+                pronunciationGuide: "Di-beu-guer - 'beu' comme 'beug'",
+                definitionEN: "A tool used to find and fix errors in software",
+                definitionFR: "Un outil utilisé pour trouver et corriger les erreurs dans un logiciel",
+                example: "Use the debugger to inspect variables.",
+                tags: ["js", "py"],
+                difficulty: "hard",
+                syllables: ["DE", "BUG", "GER"]
+            },
+            {
+                word: "Staging",
+                phonetic: "/ˈsteɪ.dʒɪŋ/",
+                pronunciationGuide: "Sté-djine - 'sté' comme 'stage'",
+                definitionEN: "A test environment that mirrors production",
+                definitionFR: "Un environnement de test qui reflète la production",
+                example: "Deploy to staging for testing.",
+                tags: ["js", "node"],
+                difficulty: "hard",
+                syllables: ["STA", "GING"]
+            },
+            {
+                word: "Production",
+                phonetic: "/prəˈdʌk.ʃən/",
+                pronunciationGuide: "Pro-dak-chene - comme 'production'",
+                definitionEN: "The live environment where users interact with software",
+                definitionFR: "L'environnement réel où les utilisateurs interagissent avec le logiciel",
+                example: "Never debug in production.",
+                tags: ["js", "node"],
+                difficulty: "hard",
+                syllables: ["PRO", "DUC", "TION"]
+            },
+            {
+                word: "Code review",
+                phonetic: "/koʊd rɪˈvjuː/",
+                pronunciationGuide: "Kode ri-viou - 'viou' comme 'view'",
+                definitionEN: "The process of examining code for quality and errors",
+                definitionFR: "Le processus d'examen du code pour la qualité et les erreurs",
+                example: "We do code reviews before merging.",
+                tags: ["git", "js"],
+                difficulty: "hard",
+                syllables: ["CODE", "RE", "VIEW"]
+            },
+            {
+                word: "Version control",
+                phonetic: "/ˈvɜːr.ʒən kənˈtroʊl/",
+                pronunciationGuide: "Ver-jene kon-trole - 'jene' comme 'jeune'",
+                definitionEN: "A system that tracks changes to files over time",
+                definitionFR: "Un système qui suit les modifications des fichiers au fil du temps",
+                example: "Git is our version control system.",
+                tags: ["git"],
+                difficulty: "hard",
+                syllables: ["VER", "SION", "CON", "TROL"]
+            },
+            {
+                word: "Authentication",
+                phonetic: "/ɔːˌθen.tɪˈkeɪ.ʃən/",
+                pronunciationGuide: "O-ten-ti-ké-chene",
+                definitionEN: "The process of verifying a user's identity",
+                definitionFR: "Le processus de vérification de l'identité d'un utilisateur",
+                example: "Implement authentication for users.",
+                tags: ["security", "node"],
+                difficulty: "hard",
+                syllables: ["AU", "THEN", "TI", "CA", "TION"]
+            },
+            {
+                word: "Authorization",
+                phonetic: "/ˌɔː.θər.aɪˈzeɪ.ʃən/",
+                pronunciationGuide: "O-teu-raï-zé-chene",
+                definitionEN: "The process of granting or denying access to resources",
+                definitionFR: "Le processus d'octroi ou de refus d'accès aux ressources",
+                example: "Handle authorization with roles.",
+                tags: ["security", "node"],
+                difficulty: "hard",
+                syllables: ["AU", "THOR", "I", "ZA", "TION"]
+            },
+            {
+                word: "Middleware",
+                phonetic: "/ˈmɪd.əl.weər/",
+                pronunciationGuide: "Mi-deu-ouère - 'ouère' comme 'ware'",
+                definitionEN: "Software that acts as a bridge between applications",
+                definitionFR: "Un logiciel qui sert de pont entre les applications",
+                example: "Use middleware for logging.",
+                tags: ["node", "js"],
+                difficulty: "hard",
+                syllables: ["MID", "DLE", "WARE"]
+            },
+            {
+                word: "Scalability",
+                phonetic: "/ˌskeɪ.ləˈbɪl.ə.ti/",
+                pronunciationGuide: "Ské-la-bi-li-ti",
+                definitionEN: "The ability of a system to handle growing demands",
+                definitionFR: "La capacité d'un système à faire face à une demande croissante",
+                example: "Plan for scalability from the start.",
+                tags: ["devops"],
+                difficulty: "hard",
+                syllables: ["SCA", "LA", "BI", "LI", "TY"]
+            },
+            {
+                word: "Optimization",
+                phonetic: "/ˌɒp.tɪ.maɪˈzeɪ.ʃən/",
+                pronunciationGuide: "Op-ti-maï-zé-chene",
+                definitionEN: "The process of making a system more efficient",
+                definitionFR: "Le processus de rendre un système plus efficace",
+                example: "Optimization improves performance.",
+                tags: ["js", "py"],
+                difficulty: "hard",
+                syllables: ["OP", "TI", "MI", "ZA", "TION"]
+            },
+            {
+                word: "Deployment",
+                phonetic: "/dɪˈplɔɪ.mənt/",
+                pronunciationGuide: "Di-ploï-ment",
+                definitionEN: "The process of releasing software to production",
+                definitionFR: "Le processus de mise en production d'un logiciel",
+                example: "Automate the deployment process.",
+                tags: ["devops"],
+                difficulty: "hard",
+                syllables: ["DE", "PLOY", "MENT"]
+            },
+            {
+                word: "Container",
+                phonetic: "/kənˈteɪ.nər/",
+                pronunciationGuide: "Kon-té-neur - comme 'conteneur'",
+                definitionEN: "An isolated environment for running applications",
+                definitionFR: "Un environnement isolé pour exécuter des applications",
+                example: "Run the app in a container.",
+                tags: ["devops"],
+                difficulty: "hard",
+                syllables: ["CON", "TAI", "NER"]
+            },
+            {
+                word: "Microservices",
+                phonetic: "/ˈmaɪ.kroʊˌsɜːr.vɪsɪz/",
+                pronunciationGuide: "Maï-kro-ser-vi-siz",
+                definitionEN: "An architecture where apps are built as small services",
+                definitionFR: "Une architecture où les applications sont construites comme de petits services",
+                example: "Design microservices architecture.",
+                tags: ["devops"],
+                difficulty: "hard",
+                syllables: ["MI", "CRO", "SER", "VI", "CES"]
+            },
+            {
+                word: "Algorithmic",
+                phonetic: "/ˌæl.ɡəˈrɪð.mɪk/",
+                pronunciationGuide: "Al-go-rid-mik",
+                definitionEN: "Relating to or using algorithms",
+                definitionFR: "Relatif ou utilisant des algorithmes",
+                example: "Use algorithmic thinking.",
+                tags: ["js", "py"],
+                difficulty: "hard",
+                syllables: ["AL", "GO", "RITH", "MIC"]
+            },
+            {
+                word: "Binary",
+                phonetic: "/ˈbaɪ.nər.i/",
+                pronunciationGuide: "Baï-ne-ri - 'baï' comme 'baille'",
+                definitionEN: "A base-2 number system using only 0 and 1",
+                definitionFR: "Un système numérique en base 2 utilisant uniquement 0 et 1",
+                example: "Convert to binary format.",
+                tags: ["js", "py"],
+                difficulty: "hard",
+                syllables: ["BI", "NA", "RY"]
+            },
+            {
+                word: "Byte",
+                phonetic: "/baɪt/",
+                pronunciationGuide: "Baïte - comme 'bite' en anglais",
+                definitionEN: "A unit of digital information consisting of 8 bits",
+                definitionFR: "Une unité d'information numérique composée de 8 bits",
+                example: "Process each byte of data.",
+                tags: ["js", "py"],
+                difficulty: "hard",
+                syllables: ["BYTE"]
+            },
+            {
+                word: "Compiler",
+                phonetic: "/kəmˈpaɪ.lər/",
+                pronunciationGuide: "Com-paï-leur",
+                definitionEN: "A program that translates source code into machine code",
+                definitionFR: "Un programme qui traduit le code source en code machine",
+                example: "The compiler generates machine code.",
+                tags: ["js", "py"],
+                difficulty: "hard",
+                syllables: ["COM", "PI", "LER"]
+            },
+            {
+                word: "Concurrency",
+                phonetic: "/kənˈkɜːr.ən.si/",
+                pronunciationGuide: "Kon-keu-ren-si",
+                definitionEN: "The ability to execute multiple tasks simultaneously",
+                definitionFR: "La capacité d'exécuter plusieurs tâches simultanément",
+                example: "Handle concurrency carefully.",
+                tags: ["js", "node"],
+                difficulty: "hard",
+                syllables: ["CON", "CUR", "REN", "CY"]
+            },
+            {
+                word: "Cryptography",
+                phonetic: "/krɪpˈtɒɡ.rə.fi/",
+                pronunciationGuide: "Krip-to-gra-fi",
+                definitionEN: "The practice of securing information through encryption",
+                definitionFR: "La pratique de sécurisation des informations par chiffrement",
+                example: "Use cryptography for security.",
+                tags: ["security"],
+                difficulty: "hard",
+                syllables: ["CRYP", "TO", "GRA", "PHY"]
+            },
+            {
+                word: "Daemon",
+                phonetic: "/ˈdiː.mən/",
+                pronunciationGuide: "Di-mène - comme 'démon'",
+                definitionEN: "A background process that runs continuously",
+                definitionFR: "Un processus d'arrière-plan qui s'exécute en continu",
+                example: "The daemon runs in background.",
+                tags: ["devops"],
+                difficulty: "hard",
+                syllables: ["DAE", "MON"]
+            },
+            {
+                word: "Debugging",
+                phonetic: "/diːˈbʌɡ.ɪŋ/",
+                pronunciationGuide: "Di-beu-guine",
+                definitionEN: "The process of finding and fixing software errors",
+                definitionFR: "Le processus de recherche et de correction des erreurs logicielles",
+                example: "Debugging takes time.",
+                tags: ["js", "py"],
+                difficulty: "hard",
+                syllables: ["DE", "BUG", "GING"]
+            },
+            {
+                word: "Encryption",
+                phonetic: "/ɪnˈkrɪp.ʃən/",
+                pronunciationGuide: "In-krip-chene",
+                definitionEN: "The process of converting data into a coded form",
+                definitionFR: "Le processus de conversion des données en une forme codée",
+                example: "Apply encryption to sensitive data.",
+                tags: ["security"],
+                difficulty: "hard",
+                syllables: ["EN", "CRYP", "TION"]
+            },
+            {
+                word: "Firmware",
+                phonetic: "/ˈfɜːrm.weər/",
+                pronunciationGuide: "Feurm-ouère",
+                definitionEN: "Software embedded in a hardware device",
+                definitionFR: "Un logiciel intégré dans un périphérique matériel",
+                example: "Update the firmware.",
+                tags: ["devops"],
+                difficulty: "hard",
+                syllables: ["FIRM", "WARE"]
+            },
+            {
+                word: "Gateway",
+                phonetic: "/ˈɡeɪt.weɪ/",
+                pronunciationGuide: "Guète-oué - 'guète' comme 'gate'",
+                definitionEN: "A network point that acts as an entry to another network",
+                definitionFR: "Un point réseau qui sert d'entrée vers un autre réseau",
+                example: "Set up the API gateway.",
+                tags: ["devops"],
+                difficulty: "hard",
+                syllables: ["GATE", "WAY"]
+            },
+            {
+                word: "Hash",
+                phonetic: "/hæʃ/",
+                pronunciationGuide: "Hache - comme 'haché'",
+                definitionEN: "A function that converts data into a fixed-size value",
+                definitionFR: "Une fonction qui convertit des données en une valeur de taille fixe",
+                example: "Hash the password.",
+                tags: ["security"],
+                difficulty: "hard",
+                syllables: ["HASH"]
+            },
+            {
+                word: "Interface",
+                phonetic: "/ˈɪn.tər.feɪs/",
+                pronunciationGuide: "In-teur-féce - comme 'interface'",
+                definitionEN: "A shared boundary for communication between components",
+                definitionFR: "Une frontière partagée pour la communication entre composants",
+                example: "Design the user interface.",
+                tags: ["js", "html"],
+                difficulty: "hard",
+                syllables: ["IN", "TER", "FACE"]
+            },
+            {
+                word: "Interpreter",
+                phonetic: "/ɪnˈtɜːr.prə.tər/",
+                pronunciationGuide: "In-teur-pre-teur",
+                definitionEN: "A program that executes code directly without compilation",
+                definitionFR: "Un programme qui exécute du code directement sans compilation",
+                example: "The interpreter runs the code.",
+                tags: ["js", "py"],
+                difficulty: "hard",
+                syllables: ["IN", "TER", "PRE", "TER"]
+            },
+            {
+                word: "Iteration",
+                phonetic: "/ˌɪt.əˈreɪ.ʃən/",
+                pronunciationGuide: "I-teu-ré-chene",
+                definitionEN: "A single repetition of a loop or process",
+                definitionFR: "Une seule répétition d'une boucle ou d'un processus",
+                example: "Each iteration processes one item.",
+                tags: ["js", "py"],
+                difficulty: "hard",
+                syllables: ["I", "TE", "RA", "TION"]
+            },
+            {
+                word: "Latency",
+                phonetic: "/ˈleɪ.tən.si/",
+                pronunciationGuide: "Lé-ten-si - 'lé' comme 'laid'",
+                definitionEN: "The time delay between a request and a response",
+                definitionFR: "Le délai entre une demande et une réponse",
+                example: "Reduce latency for better performance.",
+                tags: ["devops"],
+                difficulty: "hard",
+                syllables: ["LA", "TEN", "CY"]
+            },
+            {
+                word: "Metadata",
+                phonetic: "/ˈmet.ə.deɪ.tə/",
+                pronunciationGuide: "Mé-ta-dé-ta",
+                definitionEN: "Data that provides information about other data",
+                definitionFR: "Des données qui fournissent des informations sur d'autres données",
+                example: "Store metadata in the database.",
+                tags: ["sql", "js"],
+                difficulty: "hard",
+                syllables: ["MET", "A", "DAY", "TA"]
+            },
+            {
+                word: "Offline",
+                phonetic: "/ˌɒfˈlaɪn/",
+                pronunciationGuide: "Ofe-laïne - 'laïne' comme 'line'",
+                definitionEN: "Not connected to a network or the internet",
+                definitionFR: "Non connecté à un réseau ou à internet",
+                example: "Work offline with local data.",
+                tags: ["js", "node"],
+                difficulty: "hard",
+                syllables: ["OFF", "LINE"]
+            },
+            {
+                word: "Online",
+                phonetic: "/ˌɒnˈlaɪn/",
+                pronunciationGuide: "One-laïne - 'one' comme 'on'",
+                definitionEN: "Connected to a network or the internet",
+                definitionFR: "Connecté à un réseau ou à internet",
+                example: "Go online to sync changes.",
+                tags: ["js", "node"],
+                difficulty: "hard",
+                syllables: ["ON", "LINE"]
+            },
+            {
+                word: "Protocol",
+                phonetic: "/ˈprəʊ.tə.kɒl/",
+                pronunciationGuide: "Pro-to-kole",
+                definitionEN: "A set of rules for communication between systems",
+                definitionFR: "Un ensemble de règles pour la communication entre systèmes",
+                example: "Use HTTPS protocol.",
+                tags: ["devops"],
+                difficulty: "hard",
+                syllables: ["PRO", "TO", "COL"]
+            },
+            {
+                word: "Queue",
+                phonetic: "/kjuː/",
+                pronunciationGuide: "Kiou - comme 'queue' en anglais",
+                definitionEN: "A data structure that follows FIFO order (First In, First Out)",
+                definitionFR: "Une structure de données qui suit l'ordre FIFO (Premier Entré, Premier Sorti)",
+                example: "Add items to the queue.",
+                tags: ["js", "node"],
+                difficulty: "hard",
+                syllables: ["QUEUE"]
+            },
+            {
+                word: "Socket",
+                phonetic: "/ˈsɒk.ɪt/",
+                pronunciationGuide: "So-kite - comme 'socket'",
+                definitionEN: "An endpoint for two-way communication over a network",
+                definitionFR: "Un point de terminaison pour la communication bidirectionnelle sur un réseau",
+                example: "Create a socket connection.",
+                tags: ["node"],
+                difficulty: "hard",
+                syllables: ["SOCK", "ET"]
+            },
+            {
+                word: "Throttle",
+                phonetic: "/ˈθrɒt.əl/",
+                pronunciationGuide: "Trote-le - 'trote' avec la langue entre les dents",
+                definitionEN: "To limit the rate of execution or requests",
+                definitionFR: "Limiter le taux d'exécution ou de requêtes",
+                example: "Throttle the requests.",
+                tags: ["node"],
+                difficulty: "hard",
+                syllables: ["THROT", "TLE"]
+            },
+            {
+                word: "Token",
+                phonetic: "/ˈtəʊ.kən/",
+                pronunciationGuide: "To-kenne - 'to' comme 'tôt'",
+                definitionEN: "A string of characters used for authentication",
+                definitionFR: "Une chaîne de caractères utilisée pour l'authentification",
+                example: "Generate an access token.",
+                tags: ["security"],
+                difficulty: "hard",
+                syllables: ["TO", "KEN"]
+            },
+            {
+                word: "Troubleshoot",
+                phonetic: "/ˈtrʌb.əl.ʃuːt/",
+                pronunciationGuide: "Tro-beul-choute",
+                definitionEN: "To identify and solve problems in a system",
+                definitionFR: "Identifier et résoudre les problèmes dans un système",
+                example: "Troubleshoot the issue.",
+                tags: ["devops"],
+                difficulty: "hard",
+                syllables: ["TROU", "BLE", "SHOOT"]
+            },
+            {
+                word: "Workflow",
+                phonetic: "/ˈwɜːrk.floʊ/",
+                pronunciationGuide: "Ouèrk-flo - 'ouèrk' comme 'work'",
+                definitionEN: "A sequence of steps to complete a task",
+                definitionFR: "Une séquence d'étapes pour accomplir une tâche",
+                example: "Define the workflow process.",
+                tags: ["devops"],
+                difficulty: "hard",
+                syllables: ["WORK", "FLOW"]
+            }
+        ];
+
+        // ================================================================
+        // QUESTIONS PRATIQUE ORALE
+        // ================================================================
+        const speakingQuestions = [
+            "What is a bug and how do you fix it?",
+            "Explain the difference between frontend and backend.",
+            "How do you use Git in your daily work?",
+            "What is an API and why is it important?",
+            "Describe your experience with code reviews.",
+            "What is your preferred programming language and why?",
+            "How do you handle errors in your code?",
+            "Explain the concept of asynchronous programming.",
+            "What is a framework and why use one?",
+            "How do you ensure your code is clean and maintainable?"
+        ];
+
+        // ================================================================
+        // ÉTAT
+        // ================================================================
+        const state = {
+            currentFilter: 'all',
+            showLearned: false,
+            quizIndex: 0,
+            score: 0,
+            quizAttempts: 0,
+            speakIndex: -1,
+            listening: false,
+            recognition: null,
+            flashcardIndex: 0,
+            isFlipped: false,
+            theme: 'light',
+            learnedWords: [],
+            streak: 0,
+            lastPractice: null
+        };
+
+        // ================================================================
+        // SAUVEGARDE
+        // ================================================================
+        function saveProgress() {
+            try {
+                const data = {
+                    score: state.score,
+                    learnedWords: state.learnedWords,
+                    streak: state.streak,
+                    lastPractice: state.lastPractice,
+                    theme: state.theme
+                };
+                localStorage.setItem('devEnglishV5', JSON.stringify(data));
+            } catch (e) {}
+        }
+
+        function loadProgress() {
+            try {
+                const data = JSON.parse(localStorage.getItem('devEnglishV5'));
+                if (data) {
+                    state.score = data.score || 0;
+                    state.learnedWords = data.learnedWords || [];
+                    state.streak = data.streak || 0;
+                    state.lastPractice = data.lastPractice || null;
+                    state.theme = data.theme || 'light';
+                }
+            } catch (e) {}
+            updateAll();
+        }
+
+        // ================================================================
+        // UPDATE UI
+        // ================================================================
+        function updateAll() {
+            document.getElementById('totalWords').textContent = state.learnedWords.length;
+            document.getElementById('totalScore').textContent = state.score;
+            document.getElementById('totalWordsCount').textContent = vocabData.length;
+            document.getElementById('score-value').textContent = state.score;
+            document.getElementById('total-questions').textContent = vocabData.length;
+            updateProgress();
+            if (state.theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        }
+
+        function updateProgress() {
+            const fill = document.getElementById('progress-fill');
+            const total = vocabData.length;
+            const current = state.learnedWords.length;
+            fill.style.width = ((current / total) * 100) + '%';
+        }
+
+        // ================================================================
+        // THEME
+        // ================================================================
+        function toggleTheme() {
+            state.theme = state.theme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', state.theme);
+            saveProgress();
+            showToast(state.theme === 'light' ? '☀️ Mode clair' : '🌙 Mode sombre');
+        }
+
+        // ================================================================
+        // RESET
+        // ================================================================
+        function resetProgress() {
+            if (confirm('Réinitialiser toute la progression ?')) {
+                localStorage.removeItem('devEnglishV5');
+                state.score = 0;
+                state.learnedWords = [];
+                state.streak = 0;
+                document.getElementById('score-value').textContent = '0';
+                updateAll();
+                showToast('🔄 Progression réinitialisée');
+            }
+        }
+
+        // ================================================================
+        // AUDIO
+        // ================================================================
+        function playAudio(text, speed) {
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const u = new SpeechSynthesisUtterance(text);
+                    u.lang = 'en-US';
+                    u.rate = speed || 0.85;
+                    window.speechSynthesis.speak(u);
+                } else {
+                    showToast('❌ Synthèse vocale non supportée');
+                }
+            } catch (e) {
+                showToast('❌ Erreur audio');
+            }
+        }
+
+        function playSyllables(syllables) {
+            try {
+                if (!('speechSynthesis' in window)) return;
+                window.speechSynthesis.cancel();
+                syllables.forEach((s, i) => {
+                    setTimeout(() => {
+                        const u = new SpeechSynthesisUtterance(s);
+                        u.lang = 'en-US';
+                        u.rate = 0.6;
+                        window.speechSynthesis.speak(u);
+                    }, i * 900);
+                });
+            } catch (e) {
+                showToast('❌ Erreur syllabes');
+            }
+        }
+
+        // ================================================================
+        // VOCABULAIRE
+        // ================================================================
+        function renderVocab(filter = '', difficulty = 'all', showLearned = false) {
+            const container = document.getElementById('vocab-container');
+            container.innerHTML = '';
+            let filtered = vocabData.filter(v =>
+                v.word.toLowerCase().includes(filter.toLowerCase()) ||
+                v.definitionEN.toLowerCase().includes(filter.toLowerCase()) ||
+                v.definitionFR.toLowerCase().includes(filter.toLowerCase())
+            );
+            if (difficulty !== 'all') {
+                filtered = filtered.filter(v => v.difficulty === difficulty);
+            }
+            if (showLearned) {
+                filtered = filtered.filter(v => state.learnedWords.includes(v.word));
+            }
+            document.getElementById('vocabCount').textContent = `${filtered.length} mots sur ${vocabData.length}`;
+
+            filtered.forEach(v => {
+                const div = document.createElement('div');
+                div.className = `word-card${state.learnedWords.includes(v.word) ? ' learned' : ''}`;
+                const tags = v.tags.map(t => `<span class="tag tag-${t}">${t}</span>`).join('');
+                const diffClass = v.difficulty === 'easy' ? 'diff-easy' : v.difficulty === 'medium' ? 'diff-medium' : 'diff-hard';
+                const isLearned = state.learnedWords.includes(v.word);
+                div.innerHTML = `
+                    <div style="display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;">
+                        <div>
+                            <span class="word">${v.word}</span>
+                            <span class="phonetic">${v.phonetic}</span>
+                        </div>
+                        <span class="difficulty ${diffClass}">${v.difficulty}</span>
+                    </div>
+                    <div class="pronunciation-guide">🗣️ ${v.pronunciationGuide}</div>
+                    <div style="margin:0.2rem 0;">${tags}</div>
+                    <div class="definition">📖 ${v.definitionEN}</div>
+                    <div class="translation">🇫🇷 ${v.definitionFR}</div>
+                    <div class="example">💻 ${v.example}</div>
+                    <div style="margin-top:0.5rem;display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+                        <span style="background:#FEF3C7;padding:0.2rem 0.6rem;border-radius:4px;font-size:0.75rem;">🧩 ${v.syllables.join(' - ')}</span>
+                        ${isLearned ? '<span style="color:var(--success);font-size:0.8rem;">✅ Appris</span>' : ''}
+                    </div>
+                    <div class="audio-group" style="margin-top:0.5rem;">
+                        <button class="btn-audio" onclick="playAudio('${v.word}',1.0)">🔊 Normal</button>
+                        <button class="btn-audio" onclick="playAudio('${v.word}',0.4)">🐢 Lent</button>
+                        <button class="btn-audio" onclick='playSyllables(${JSON.stringify(v.syllables)})'>🧩 Syllabes</button>
+                        <button class="btn-audio" onclick="playAudio('${v.example}',0.8)">💻 Exemple</button>
+                        <button class="btn-audio" onclick="markLearned('${v.word}')" style="background:${isLearned ? 'var(--success)' : 'var(--bg)'};color:${isLearned ? 'white' : 'var(--text)'}">
+                            ${isLearned ? '✅' : '📖'}
+                        </button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function markLearned(word) {
+            const idx = state.learnedWords.indexOf(word);
+            if (idx === -1) {
+                state.learnedWords.push(word);
+                state.score++;
+                showToast(`✅ "${word}" appris !`);
+            } else {
+                state.learnedWords.splice(idx, 1);
+                state.score--;
+                showToast(`📖 "${word}" retiré`);
+            }
+            state.lastPractice = new Date().toDateString();
+            saveProgress();
+            updateAll();
+            filterVocab();
+        }
+
+        function filterVocab() {
+            const search = document.getElementById('searchVocab').value;
+            renderVocab(search, state.currentFilter, state.showLearned);
+        }
+
+        function filterByDifficulty(diff) {
+            state.currentFilter = diff;
+            state.showLearned = false;
+            filterVocab();
+        }
+
+        function filterLearned() {
+            state.showLearned = !state.showLearned;
+            state.currentFilter = 'all';
+            filterVocab();
+        }
+
+        // ================================================================
+        // FLASHCARDS
+        // ================================================================
+        let flashcardWords = [];
+
+        function initFlashcards() {
+            flashcardWords = vocabData.map(v => v);
+            state.flashcardIndex = 0;
+            showFlashcard();
+        }
+
+        function showFlashcard() {
+            const v = flashcardWords[state.flashcardIndex];
+            if (!v) return;
+            document.getElementById('flashcardWord').textContent = v.word;
+            document.getElementById('flashcardPhonetic').textContent = v.phonetic;
+            document.getElementById('flashcardDef').textContent = v.definitionEN;
+            document.getElementById('flashcardTranslation').textContent = `🇫🇷 ${v.definitionFR}`;
+            document.getElementById('flashcardExample').textContent = `💻 ${v.example}`;
+            document.getElementById('cardCounter').textContent = `${state.flashcardIndex + 1} / ${flashcardWords.length}`;
+            document.getElementById('flashcard').classList.remove('flipped');
+            state.isFlipped = false;
+        }
+
+        function flipCard() {
+            const card = document.getElementById('flashcard');
+            state.isFlipped = !state.isFlipped;
+            card.classList.toggle('flipped');
+        }
+
+        function nextCard() {
+            state.flashcardIndex = (state.flashcardIndex + 1) % flashcardWords.length;
+            showFlashcard();
+        }
+
+        function prevCard() {
+            state.flashcardIndex = (state.flashcardIndex - 1 + flashcardWords.length) % flashcardWords.length;
+            showFlashcard();
+        }
+
+        // ================================================================
+        // QUIZ
+        // ================================================================
+        let quizWords = [];
+
+        function initQuiz() {
+            quizWords = vocabData.map(v => v.word);
+            document.getElementById('total-questions').textContent = quizWords.length;
+            loadQuizQuestion();
+        }
+
+        function loadQuizQuestion() {
+            if (state.quizIndex >= quizWords.length) state.quizIndex = 0;
+            const word = vocabData.find(v => v.word === quizWords[state.quizIndex]);
+            if (word) {
+                document.getElementById('quiz-hint').textContent = `📖 Définition : ${word.definitionEN}`;
+                document.getElementById('quiz-translation').textContent = `🇫🇷 Traduction : ${word.definitionFR}`;
+                document.getElementById('quiz-pronunciation').textContent = `🗣️ Prononciation : ${word.pronunciationGuide}`;
+                document.getElementById('quiz-input').value = '';
+                const fb = document.getElementById('quiz-feedback');
+                fb.className = 'quiz-feedback';
+                fb.style.display = 'none';
+                document.getElementById('btn-next-quiz').style.display = 'none';
+                state.quizAttempts = 0;
+            }
+        }
+
+        function playQuizAudio(speed) {
+            const word = vocabData.find(v => v.word === quizWords[state.quizIndex]);
+            if (word) playAudio(word.word, speed);
+        }
+
+        function playQuizSyllables() {
+            const word = vocabData.find(v => v.word === quizWords[state.quizIndex]);
+            if (word) playSyllables(word.syllables);
+        }
+
+        function checkQuizAnswer() {
+            const input = document.getElementById('quiz-input').value.trim().toLowerCase();
+            const expected = quizWords[state.quizIndex].toLowerCase();
+            const fb = document.getElementById('quiz-feedback');
+
+            if (input === expected) {
+                fb.textContent = '🎉 Correct !';
+                fb.className = 'quiz-feedback correct';
+                document.getElementById('btn-next-quiz').style.display = 'block';
+                if (state.quizAttempts === 0) {
+                    state.score++;
+                    document.getElementById('score-value').textContent = state.score;
+                    if (!state.learnedWords.includes(expected)) {
+                        state.learnedWords.push(expected);
+                    }
+                    saveProgress();
+                    updateAll();
+                    showToast('🎉 +1 point !');
+                }
+            } else {
+                state.quizAttempts++;
+                if (state.quizAttempts < 3) {
+                    fb.textContent = `❌ Essayez encore (${3 - state.quizAttempts} essai(s))`;
+                } else {
+                    fb.textContent = `❌ Réponse : "${quizWords[state.quizIndex]}"`;
+                    document.getElementById('btn-next-quiz').style.display = 'block';
+                }
+                fb.className = 'quiz-feedback wrong';
+            }
+            fb.style.display = 'block';
+        }
+
+        function nextQuizQuestion() {
+            state.quizIndex = (state.quizIndex + 1) % quizWords.length;
+            loadQuizQuestion();
+        }
+
+        // ================================================================
+        // PRATIQUE ORALE
+        // ================================================================
+        function initRecognition() {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) {
+                showToast('❌ Reconnaissance vocale non supportée');
+                return null;
+            }
+            const r = new SR();
+            r.continuous = true;
+            r.lang = 'en-US';
+            r.interimResults = true;
+            r.onresult = (e) => {
+                let t = '';
+                for (let i = e.resultIndex; i < e.results.length; i++) {
+                    t += e.results[i][0].transcript;
+                }
+                document.getElementById('transcript-display').textContent = t;
+            };
+            r.onerror = () => {
+                if (state.listening) toggleMic();
+            };
+            return r;
+        }
+
+        function startSpeaking() {
+            state.speakIndex++;
+            if (state.speakIndex >= speakingQuestions.length) {
+                state.speakIndex = 0;
+                showToast('🔄 Retour à la première question');
+            }
+            const q = speakingQuestions[state.speakIndex];
+            document.getElementById('question-display').textContent = `"${q}"`;
+            document.getElementById('transcript-display').innerHTML = `<i>Votre réponse s'affichera ici...</i>`;
+            document.getElementById('btn-start').textContent = '⏭️ Question suivante';
+            document.getElementById('btn-start').className = 'btn btn-outline';
+            document.getElementById('btn-mic').style.display = 'flex';
+
+            if (!state.recognition) {
+                state.recognition = initRecognition();
+            }
+
+            const today = new Date().toDateString();
+            if (state.lastPractice !== today) {
+                if (state.lastPractice === new Date(Date.now() - 86400000).toDateString()) {
+                    state.streak++;
+                } else {
+                    state.streak = 1;
+                }
+                state.lastPractice = today;
+                saveProgress();
+                updateAll();
+            }
+
+            playAudio(q, 0.85);
+            setTimeout(() => {
+                document.getElementById('status-badge').textContent = '🎙️ Parlez !';
+                document.getElementById('status-badge').className = 'status-badge active';
+                document.getElementById('avatar').classList.add('speaking');
+            }, q.length * 80);
+        }
+
+        function toggleMic() {
+            if (!state.recognition) {
+                state.recognition = initRecognition();
+                if (!state.recognition) return;
+            }
+            const btn = document.getElementById('btn-mic');
+            if (state.listening) {
+                state.listening = false;
+                state.recognition.stop();
+                document.getElementById('status-badge').textContent = '⏸️ En pause';
+                document.getElementById('status-badge').className = 'status-badge';
+                document.getElementById('avatar').classList.remove('speaking');
+                btn.textContent = '🎤 Parler';
+                btn.className = 'btn btn-outline';
+                showToast('⏸️ Micro arrêté');
+            } else {
+                try {
+                    state.listening = true;
+                    state.recognition.start();
+                    document.getElementById('status-badge').textContent = '🎙️ Écoute...';
+                    document.getElementById('status-badge').className = 'status-badge active';
+                    document.getElementById('avatar').classList.add('speaking');
+                    btn.textContent = '🛑 Arrêter';
+                    btn.className = 'btn btn-danger';
+                    showToast('🎙️ Parlez maintenant');
+                } catch (e) {
+                    showToast('❌ Erreur microphone');
+                }
+            }
+        }
+
+        // ================================================================
+        // TOAST
+        // ================================================================
+        function showToast(msg, duration = 3000) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(t._timeout);
+            t._timeout = setTimeout(() => t.classList.remove('show'), duration);
+        }
+
+        // ================================================================
+        // NAVIGATION
+        // ================================================================
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            btn.classList.add('active');
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            if (state.listening && state.recognition) toggleMic();
+            if (tabId === 'flashcards') initFlashcards();
+        }
+
+        // ================================================================
+        // INIT
+        // ================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProgress();
+            renderVocab('');
+            initQuiz();
+            initFlashcards();
+            state.recognition = initRecognition();
+            document.getElementById('score-value').textContent = state.score;
+            document.getElementById('total-questions').textContent = vocabData.length;
+            updateAll();
+
+            // Vérifier le streak
+            const today = new Date().toDateString();
+            if (state.lastPractice !== today && state.lastPractice !== new Date(Date.now() - 86400000).toDateString()) {
+                state.streak = 0;
+                saveProgress();
+                updateAll();
+            }
+        });
+    </script>
+</body>
+</html>
